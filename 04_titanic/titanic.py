@@ -356,7 +356,7 @@ print("Eslatma: RandomForest daraxtga asoslangan, normallashtirish unga deyarli 
 df4 = df3.copy()
 fare_asl = titanic['fare'].dropna()        # asl (scale qilinmagan) narxlar
 
-print("📊 'fare' outlier tahlili (IQR usuli):")
+print(" 'fare' outlier tahlili (IQR usuli):")
 Q1 = fare_asl.quantile(0.25)
 Q3 = fare_asl.quantile(0.75)
 IQR = Q3 - Q1
@@ -507,7 +507,7 @@ rf_selector.fit(X5, y5)
 muhimlik = pd.Series(rf_selector.feature_importances_, index=X5.columns)
 muhimlik = muhimlik.sort_values(ascending=False)
 
-print("🏆 Eng muhim xususiyatlar:")
+print(" Eng muhim xususiyatlar:")
 for i, (feat, imp) in enumerate(muhimlik.head(15).items()):
     bar = '█' * int(imp * 300)
     print(f"   {i+1:2d}. {feat:<25}: {imp:.4f} {bar}")
