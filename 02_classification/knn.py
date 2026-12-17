@@ -16,6 +16,45 @@ iris = load_iris()
 X = iris.data       # shakli: shape: (150, 4)
 y = iris.target     # shakli: shape: (150, )
 
+
+# ===# =============================================================================
+#                IRIS DATASETI: 150 ta gul, 4 ta xususiyat, 3 ta tur
+# =============================================================================
+#
+#            |<---------- X: xususiyatlar, shape = (150, 4) ---------->|<- y: (150,) ->|
+#
+#    #   | sepal length | sepal width | petal length | petal width |  tur (target)
+#        |   X[:, 0]    |   X[:, 1]   |   X[:, 2]    |   X[:, 3]   |       y
+#  ------+--------------+-------------+--------------+-------------+-----------------
+#     1  |     5.1      |     3.5     |     1.4      |     0.2     |  0  setosa
+#     2  |     4.9      |     3.0     |     1.4      |     0.2     |  0  setosa
+#     3  |     4.7      |     3.2     |     1.3      |     0.2     |  0  setosa
+#    ... |     ...      |     ...     |     ...      |     ...     |  ...
+#    50  |     5.0      |     3.3     |     1.4      |     0.2     |  0  setosa
+#  - - - + - - - - - - -+- - - - - - -+- - - - - - - + - - - - - - + - - - - - - - -
+#    51  |     7.0      |     3.2     |     4.7      |     1.4     |  1  versicolor
+#    52  |     6.4      |     3.2     |     4.5      |     1.5     |  1  versicolor
+#    53  |     6.9      |     3.1     |     4.9      |     1.5     |  1  versicolor
+#    ... |     ...      |     ...     |     ...      |     ...     |  ...
+#   100  |     5.7      |     2.8     |     4.1      |     1.3     |  1  versicolor
+#  - - - + - - - - - - -+- - - - - - -+- - - - - - - + - - - - - - + - - - - - - - -
+#   101  |     6.3      |     3.3     |     6.0      |     2.5     |  2  virginica
+#   102  |     5.8      |     2.7     |     5.1      |     1.9     |  2  virginica
+#   103  |     7.1      |     3.0     |     5.9      |     2.1     |  2  virginica
+#    ... |     ...      |     ...     |     ...      |     ...     |  ...
+#   150  |     5.9      |     3.0     |     5.1      |     1.8     |  2  virginica
+#
+# -----------------------------------------------------------------------------
+#  sepal = kosachabarg (pastdagi yashil barg)
+#  petal = gultojibarg (rangli barg)
+#  Har bir turdan 50 tadan: 1-50 setosa (0), 51-100 versicolor (1), 101-150 virginica (2)
+#
+#  X[0]     -> 1-gulning 4 ta o'lchovi: [5.1, 3.5, 1.4, 0.2]
+#  X[:, 2]  -> barcha 150 gulning petal length ustuni
+#  y[0]     -> 1-gulning turi: 0 (setosa)
+# =============================================================================
+
+
 print("Xususiyatlar matritsasi X shakli: ", X.shape)
 print("Sinflar vektori y shakli:", y.shape)
 print()

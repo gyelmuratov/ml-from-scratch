@@ -4,6 +4,7 @@ from sklearn.datasets import make_classification
 
 # Dataset tayyolash
 X,y = make_classification(n_samples=500, n_features=20, n_classes=2, random_state=42)
+# X, y = make_classification(n_samples=5, n_features=2, n_informative=2, n_redundant=0, random_state=42)
 
 print("X shakli:", X.shape)
 print("y shakli:", y.shape)
@@ -34,6 +35,7 @@ print("X_test shakli: ", X_test.shape)
 print("y_train shakli: ", y_train.shape)
 print("y_test shakli: ", y_test.shape)
 
+# Sigmoid function 
 def sigmoid(z):
     return 1/(1 + np.exp(-z))
 
@@ -60,7 +62,7 @@ for iter in range(iterations):
     loss = -np.sum((y_train * np.log(h_x) + ((1-y_train) * np.log(1-h_x))))/m
     Loss.append(loss)
 
-    # Gradient descent 
+    # Gradient descent modelni o'qitish
     # orqaga tarqalish
     theta = theta - (lr * np.dot(X_train.T, error))/m
     if iter%100==0:
@@ -77,12 +79,12 @@ plt.show()
 ########### BASHORAT QILISH
 def prediction(x_test, theta):
     Z = np.dot(x_test, theta)
-    if h_x[0][0] >=0.5:
+    h_x = sigmoid(Z)                
+    if h_x[0][0] >= 0.5:
         pred = 1
     else:
         pred = 0
     return pred
-
 my_pred = []
 for indx in range(len(y_test)):
     label = y_test[indx]
@@ -108,7 +110,7 @@ print("F1 score:", f1)
 print("Confusion matrix:\n", cm)
 
 print("\nClassification Report:")
-print("classification_report(y_test, pred)")
+print(classification_report(y_test, pred))
 
 
 ################# KO'P SINFLAR UCHUN (MULTICLASS CLASSIFICATION)
@@ -173,16 +175,17 @@ def train_one_vs_all(X,y, num_labels, alpha, iterations):
             error = h - y_c
             loss = loss_function(h, y_c)
             losses.append(loss)
+
+            # Gradient descent
+            theta_c = theta_c - alpha * (np.dot(X.T, error))/m
+            
             if i%100 == 0:
                 print(f"{i} iteration , Loss: {loss} ")
+            
+        theta[c, :] = theta_c.T
+        all_losses.append(losses)
 
-                # Gradient descent
-                theta_c = theta_c - alpha * (np.dot(X.T, error))/m
-
-            theta[c, :] = theta_c.T
-            all_losses.append(losses)
-
-        return theta, all_losses
+    return theta, all_losses
 
 # Making predictions
 def predict_one_vs_all(X, theta):
@@ -199,7 +202,7 @@ theta, all_losses = train_one_vs_all(X_train, y_train, num_labels, alpha, iterat
 
 # Testing the model on new input 
 
-pred = predict_one_vs_all(X_train, theta)
+pred = predict_one_vs_all(X_test, theta)    
 correct_output = 0
 for i in range(len(y_test)):
     if pred[i] == y_test[i]:

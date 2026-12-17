@@ -84,3 +84,7 @@ print(df[["name", "experience", "level"]])
 it_team = df[df["department"] == "IT"].sort_values("salary", ascending=False)
 it_team.to_csv("it_team.csv", index=False)
 print(it_team)
+
+
+
+
