@@ -289,10 +289,71 @@ print(X_train.shape, X_val.shape, y_train.shape, y_val.shape)
 class SimpleNN(nn.Module):
     def __init__(self):
         super(SimpleNN, self).__init__()
-        self.hidden = nn.Linear(2, 2)   # 2 input xususiyat, 2 yashirin neyron
-        self.output = nn.Linear(2, 1)   # 2 yashirin neyron -> 1 chiquvchi neyron
+        self.hidden_1 = nn.Linear(100, 1000)  
+        self.hidden_2 = nn.Linear(1000, 500)   
+        self.hidden_3 = nn.Linear(500, 200)
+        self.hidden_4 = nn.Linear(200, 100)    
+        self.output = nn.Linear(100, 1)   
 
     def forward(self, x):
-        a = self.hidden(x)
-        y_hat = self.output(a)
+        a1 = self.hidden_1(x)
+        a2 = self.hidden_2(a1)
+        a3 = self.hidden_3(a2)
+        a4 = self.hidden_4(a3)
+        y_hat = self.output(a4)
         return y_hat
+    
+my_model=SimpleNN()
+print(my_model)
+
+# Ma'lumotni tensorga aylantirish
+X_train_t = torch.tensor(X_train, dtype=torch.float32)
+y_train_t = torch.tensor(y_train, dtype=torch.float32)
+X_val_t = torch.tensor(X_val, dtype=torch.float32)
+y_val_t = torch.tensor(y_val, dtype=torch.float32)
+
+# Loss va optimizer
+criterion = nn.MSELoss()
+optimizer = optim.SGD(my_model.parameters(), lr=0.01)
+
+# O'qitish
+epochs = 300
+train_losses = []
+val_losses = []
+
+for epoch in range(epochs):
+    my_model.train()
+    y_pred = my_model(X_train_t)              # forward
+    loss = criterion(y_pred, y_train_t)    # loss
+
+    optimizer.zero_grad()                  # eski gradientlarni nolga
+    loss.backward()                        # backpropagation
+    optimizer.step()                       # w -= lr * gradient
+
+    my_model.eval()
+    with torch.no_grad():
+        val_pred = my_model(X_val_t)
+        val_loss = criterion(val_pred, y_val_t)
+
+    train_losses.append(loss.item())
+    val_losses.append(val_loss.item())
+
+    if (epoch + 1) % 30 == 0 or epoch == 0:
+        print(f"Epoch {epoch+1:3d} | train loss: {loss.item():.4f} | val loss: {val_loss.item():.4f}")
+
+plt.plot(train_losses, label="train")
+plt.plot(val_losses, label="validation")
+plt.xlabel("Epochs")
+plt.ylabel("MSE Loss")
+plt.title("PyTorch: xatolikning o'zgarishi")
+plt.legend()
+plt.show()
+
+# Parametrs count
+trainable_params = sum(p.numel() for p in my_model.parameters() if p.requires_grad)
+print(trainable_params)
+
+
+from sklearn.metrics import r2_score
+r2 = r2_score(y_val, val_pred)
+print(r2)
